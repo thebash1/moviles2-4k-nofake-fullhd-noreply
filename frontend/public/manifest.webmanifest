@@ -1,0 +1,27 @@
+{
+  "name": "RL Sistemas - Gestión de Inventario y Cotizaciones",
+  "short_name": "RL Sistemas",
+  "description": "Sistema profesional de gestión de inventario, control de stock y cotizaciones PDF para RL Sistemas - Rafael Jácome (Cámaras de Seguridad).",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#111111",
+  "theme_color": "#CC0000",
+  "lang": "es-CO",
+  "categories": ["business", "productivity", "finance"],
+  "icons": [
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

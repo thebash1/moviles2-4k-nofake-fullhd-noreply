@@ -1,0 +1,553 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+:root {
+  --bg: #f2f2f2;
+  --surface: #ffffff;
+  --surface2: #f7f7f7;
+  --border: #e0e0e0;
+  --accent: #CC0000;
+  --accent-dark: #990000;
+  --accent-light: #ff1a1a;
+  --success: #1a7a3c;
+  --warning: #c47a00;
+  --danger: #CC0000;
+  --text: #111111;
+  --muted: #555555;
+  --muted2: #777777;
+  --nav-bg: #111111;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cccccc;
+  border-radius: 4px;
+}
+
+input, select, textarea {
+  background: #ffffff;
+  border: 1.5px solid var(--border);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  line-height: 1.4;
+  min-height: 46px;
+  width: 100%;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+textarea {
+  min-height: 76px;
+}
+
+input[type="checkbox"] {
+  min-height: auto;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(204, 0, 0, 0.14);
+}
+
+input::placeholder, textarea::placeholder {
+  color: var(--muted2);
+}
+
+select option {
+  background: #ffffff;
+  font-size: 16px;
+}
+
+button {
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+}
+
+button:focus-visible, a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ================= RESPONSIVE LAYOUT HELPERS ================= */
+.app-shell {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+
+.app-body {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
+.desktop-sidebar {
+  display: none;
+}
+
+.mobile-bottom-nav {
+  display: flex;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.app-main-container {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 18px 14px;
+}
+
+.app-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 14px;
+  min-height: 64px;
+}
+
+.header-user-name {
+  display: none;
+}
+
+.header-brand-extra {
+  display: none;
+}
+
+/* Grids responsivos */
+.responsive-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 400px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 560px) {
+  .responsive-grid-2 {
+    grid-template-columns: 1fr 1fr;
+  }
+  .header-user-name {
+    display: inline;
+  }
+  .header-brand-extra {
+    display: inline;
+  }
+  .app-header-inner {
+    padding: 0 22px;
+  }
+  .app-main-container {
+    padding: 24px 22px;
+  }
+}
+
+@media (min-width: 900px) {
+  .desktop-sidebar {
+    display: flex;
+    flex-direction: column;
+    width: 260px;
+    background: #111111;
+    border-right: 3px solid var(--accent);
+    flex-shrink: 0;
+  }
+  .mobile-bottom-nav {
+    display: none !important;
+  }
+  .app-main {
+    padding-bottom: 32px !important;
+  }
+  .app-main-container {
+    padding: 28px 28px;
+  }
+}
+
+@media (min-width: 1120px) {
+  .stats-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Fila de carrito responsiva (apila controles abajo en móvil) */
+.cart-item-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.cart-item-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+.cart-item-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding-top: 4px;
+}
+
+@media (min-width: 620px) {
+  .cart-item-row {
+    flex-wrap: nowrap;
+  }
+  .cart-item-controls {
+    width: auto;
+    padding-top: 0;
+    justify-content: flex-end;
+  }
+}
+
+/* Barra de acciones de página responsiva */
+.page-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.page-header-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 480px) {
+  .page-header-actions {
+    width: 100%;
+  }
+  .page-header-actions > button {
+    flex: 1;
+  }
+}
+
+/* Tarjeta de producto en inventario */
+.inventory-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+}
+
+.clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
+}
+
+/* ================= SPLASH SCREEN ================= */
+.splash-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 38%, #1e1416 0%, #111111 58%, #0a0a0b 100%);
+  color: #ffffff;
+  padding: 24px;
+  overflow: hidden;
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 0.42s ease, transform 0.42s ease;
+}
+
+.splash-overlay.splash-exit {
+  opacity: 0;
+  transform: scale(1.03);
+  pointer-events: none;
+}
+
+.splash-top-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, #990000 0%, #cc0000 50%, #ff2a2a 100%);
+}
+
+.splash-glow {
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(204, 0, 0, 0.28) 0%, rgba(204, 0, 0, 0) 70%);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -62%);
+  pointer-events: none;
+  animation: splashGlowPulse 2.2s ease-in-out infinite;
+}
+
+.splash-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 360px;
+  width: 100%;
+  gap: 22px;
+}
+
+.splash-logo-wrap {
+  position: relative;
+  width: 122px;
+  height: 122px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: splashPopIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.splash-ring {
+  position: absolute;
+  inset: -8px;
+  border-radius: 28px;
+  border: 2px solid rgba(204, 0, 0, 0.55);
+  animation: splashRingPulse 1.8s ease-out infinite;
+}
+
+.splash-logo-frame {
+  width: 112px;
+  height: 112px;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 3px solid var(--accent);
+  background: #1a1a1a;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), 0 0 24px rgba(204, 0, 0, 0.3);
+}
+
+.splash-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.splash-brand-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  animation: splashFadeUp 0.55s ease 0.14s both;
+}
+
+.splash-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 13px;
+  border-radius: 99px;
+  background: rgba(204, 0, 0, 0.18);
+  border: 1px solid rgba(204, 0, 0, 0.5);
+  color: #ff6b6b;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.splash-title {
+  font-size: clamp(24px, 6.5vw, 30px);
+  font-weight: 900;
+  color: #ffffff;
+  letter-spacing: 0.03em;
+  line-height: 1.15;
+}
+
+.splash-tagline {
+  font-size: 12px;
+  font-weight: 700;
+  color: #b5b5be;
+  letter-spacing: 0.14em;
+}
+
+.splash-loader-wrap {
+  width: 100%;
+  max-width: 240px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  animation: splashFadeUp 0.55s ease 0.26s both;
+}
+
+.splash-progress-track {
+  width: 100%;
+  height: 5px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.splash-progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #990000 0%, #cc0000 60%, #ff3b3b 100%);
+  animation: splashBarFill 1.35s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.splash-status {
+  font-size: 13px;
+  font-weight: 600;
+  color: #9e9ea8;
+  letter-spacing: 0.02em;
+}
+
+.splash-footer {
+  position: absolute;
+  bottom: max(18px, env(safe-area-inset-bottom, 18px));
+  left: 16px;
+  right: 16px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.42);
+  letter-spacing: 0.04em;
+}
+
+@keyframes splashPopIn {
+  from {
+    opacity: 0;
+    transform: scale(0.84) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes splashFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes splashRingPulse {
+  0% {
+    opacity: 0.7;
+    transform: scale(0.96);
+  }
+  70% {
+    opacity: 0;
+    transform: scale(1.16);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.16);
+  }
+}
+
+@keyframes splashGlowPulse {
+  0%, 100% {
+    opacity: 0.75;
+    transform: translate(-50%, -62%) scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -62%) scale(1.06);
+  }
+}
+
+@keyframes splashBarFill {
+  0% {
+    width: 6%;
+  }
+  45% {
+    width: 58%;
+  }
+  85% {
+    width: 92%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash-logo-wrap,
+  .splash-brand-block,
+  .splash-loader-wrap,
+  .splash-ring,
+  .splash-glow,
+  .splash-progress-fill {
+    animation: none;
+  }
+  .splash-progress-fill {
+    width: 100%;
+  }
+}
